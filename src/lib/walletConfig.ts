@@ -1,13 +1,12 @@
-import { http, createConfig } from 'wagmi'
-import { mainnet, polygon, polygonAmoy, sepolia } from 'wagmi/chains'
+import { http } from "wagmi";
+import { polygonAmoy, sepolia } from "wagmi/chains";
+import { createWalletLinkConfig } from "@stability-nexus/walletlink";
 
-export const config = createConfig({
-    chains: [sepolia, polygonAmoy],
-    transports: {
-        // [mainnet.id]: http(),
-        [sepolia.id]: http(),
-        [polygonAmoy.id]: http(),
-        // [polygon.id]: http(),
-        // [mainnet.id]: http(),
-    },
-})
+export const config = createWalletLinkConfig({
+  chains: [sepolia, polygonAmoy],
+  transports: {
+    [sepolia.id]: http(),
+    [polygonAmoy.id]: http(),
+  },
+  ssr: true,
+});

@@ -1,30 +1,30 @@
 "use client";
 
-import { WagmiProvider } from "wagmi";
-import { config } from "@/lib/walletConfig";
-import { RainbowKitProvider } from "@rainbow-me/rainbowkit";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { polygonAmoy } from "viem/chains";
-import { useSyncWallet } from "@/hooks/useSyncWallet";
 import { Toaster } from "react-hot-toast";
+import { WagmiProvider } from "wagmi";
+import { useSyncWallet } from "@/hooks/useSyncWallet";
+import { config } from "@/lib/walletConfig";
 
 const queryClient = new QueryClient();
 
+function WalletSync({ children }: { children: React.ReactNode }) {
+  useSyncWallet();
+  return <>{children}</>;
+}
+
 /**
- * Wraps child components with context providers for React Query, wallet management, blockchain interaction, and toast notifications.
- *
- * Renders the provided children within a hierarchy of providers, enabling query caching, wallet connectivity, blockchain selection, and toast support throughout the component tree.
- *
- * @param children - The React elements to be rendered within the provider context
+ * Wraps child components with the wagmi, React Query and toast providers, and
+ * keeps the Zustand wallet mirror in sync for every page, not just the gated
+ * ones. That mirror is what other parts of the app read to know whether a
+ * wallet is connected.
  */
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <WagmiProvider config={config}>
-        <RainbowKitProvider initialChain={polygonAmoy}>
-          {children}
-          <Toaster />
-        </RainbowKitProvider>
+        <WalletSync>{children}</WalletSync>
+        <Toaster />
       </WagmiProvider>
     </QueryClientProvider>
   );
