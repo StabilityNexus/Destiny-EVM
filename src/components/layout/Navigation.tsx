@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
-import "@rainbow-me/rainbowkit/styles.css";
+import { WalletButton } from "@/components/layout/WalletButton";
 
 export const Navigation = () => {
   return (
@@ -34,17 +33,7 @@ export const Navigation = () => {
 
           {/* Connect Wallet */}
           <div className="connect-wallet-wrapper scale-90 sm:scale-100 origin-right">
-            <ConnectButton
-              chainStatus="icon"
-              accountStatus={{
-                smallScreen: "avatar",
-                largeScreen: "full",
-              }}
-              showBalance={{
-                smallScreen: false,
-                largeScreen: true,
-              }}
-            />
+            <WalletButton />
           </div>
         </div>
       </div>
